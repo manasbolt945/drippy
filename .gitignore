@@ -19,3 +19,5 @@ web/.next/
 web/.env.local
 web/next-env.d.ts
 web/*.tsbuildinfo
+# Claude Code, per-person
+.claude/settings.local.json

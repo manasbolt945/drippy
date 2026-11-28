@@ -12,3 +12,4 @@ Append-only. One line each: date, area, decision, why.
 - 2026-11-11, auth: "try first" landing. Guests are anonymous users upgraded in place, so their fits stay. Email sign up uses a 6-digit code; first and last name are required.
 - 2026-11-11, platform: domain `drippy-ai.org` on Cloudflare DNS, pointing to Vercel. Email through Resend.
 - 2026-11-28, all: one chat per area, with `CLAUDE.md` and `docs/` as the shared memory. A shared MCP only once files stop being enough.
+- 2026-11-28, all: a lead chat plus read-only sub-agents (`pr-reviewer`, `design-reviewer`, `tracker`) in `.claude/agents/`. They report; only the user approves merges and ships, through `docs/approvals.md`.

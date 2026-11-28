@@ -1,0 +1,32 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "drippie-web",
+      "runtimeExecutable": "/Users/manaspandey/.local/node/bin/node",
+      "runtimeArgs": [
+        "web/node_modules/next/dist/bin/next",
+        "dev",
+        "web",
+        "--port",
+        "3000"
+      ],
+      "port": 3000
+    },
+    {
+      "name": "drippy-demo",
+      "runtimeExecutable": "/usr/bin/env",
+      "runtimeArgs": [
+        "NEXT_PUBLIC_SUPABASE_URL=",
+        "NEXT_PUBLIC_SUPABASE_ANON_KEY=",
+        "/Users/manaspandey/.local/node/bin/node",
+        "web/node_modules/next/dist/bin/next",
+        "dev",
+        "web",
+        "--port",
+        "3100"
+      ],
+      "port": 3100
+    }
+  ]
+}

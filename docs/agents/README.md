@@ -43,6 +43,13 @@ These files belong to everyone, so edits to them should be small and additive:
 4. Add a line to `handoffs.md` if another area needs to act.
 5. Add a line to `decisions.md` if you made a lasting choice.
 
+## Reviews, approvals and status
+A chat with no area is the **lead** (see `CLAUDE.md`). It doesn't write area code; it sends checks to the sub-agents in `.claude/agents/`:
+- `/review [branch]`: `pr-reviewer` and, if UI changed, `design-reviewer`. The verdicts go into `docs/approvals.md`.
+- `/status`: `tracker` writes `docs/status/<year>-W<week>.md`.
+
+An area chat that finishes on an `area/*` branch ends with `/review`. Nothing merges until the user says "approve".
+
 ## Later: a shared MCP
 The files above are the shared memory for now. They cost no tokens until a chat reads them, and git keeps their history. Once several chats run every day, the same content can sit behind a small **drippy-hub MCP**, so chats query it instead of reading files:
 

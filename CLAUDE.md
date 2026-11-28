@@ -41,6 +41,8 @@ Repo: `github.com/manasbolt945/drippy` over SSH. There's no `gh` CLI; use git, o
   - `docs/contracts.md`: the shared interfaces.
   - `docs/roadmap.md`: what's next.
   - `docs/decisions.md`: why things are the way they are.
+  - `docs/approvals.md`: work waiting on the user's OK. `docs/status/`: weekly status files.
+- **`.claude/agents/`**: sub-agents. **`.claude/skills/`**: `/review`, `/status`.
 
 ## Commands
 Node isn't on PATH by default. Prefix commands with `export PATH="$HOME/.local/node/bin:$PATH";`
@@ -50,7 +52,7 @@ npx -y supabase@3.0.0 db query --remote=lqoocllzxcbmkoxigzmm --read-only "select
 npx -y supabase@3.0.0 functions deploy <name> --remote=lqoocllzxcbmkoxigzmm
 npx -y supabase@3.0.0 db push --remote=lqoocllzxcbmkoxigzmm   # migrations, only when asked
 ```
-Local preview: `.claude/launch.json` in the parent folder. `drippie-web` (port 3000) uses the real backend; `drippy-demo` (port 3100) uses demo mode.
+Local preview: `.claude/launch.json` in this folder. Open Drippy sessions in `FitScore/`, not its parent. `drippie-web` (port 3000) uses the real backend; `drippy-demo` (port 3100) uses demo mode.
 
 ## Hard rules
 1. **Secrets:**
@@ -83,10 +85,19 @@ Each chat owns one area. Read `docs/agents/README.md` once for the full protocol
 - Read `CLAUDE.md`, then `docs/agents/<your-area>.md`, then only the files that brief lists. Don't scan the whole repo.
 - Edit only files your area owns. For shared files (`DrippyApp.tsx`, `backend.ts`, `globals.css`, `types.ts`, migrations, `analytics.ts`), make small additive edits inside your section.
 - When you change an interface (table, function API, event, localStorage key), update `docs/contracts.md` in the same commit.
-- If you need something from another area, add it to `docs/agents/handoffs.md` instead of doing it yourself.
+- If you need something from another area, add it to `docs/handoffs.md` instead of doing it yourself.
 - When you finish, update your area brief's "State" section with a few lines.
 
 Areas: `platform` · `auth` · `scan` (camera → score → result → share → history) · `profile` (profile + mascot avatar) · `social` (posts, feed, ratings, comments, moderation) · `leaderboard` · `ios`.
+
+## Lead session and sub-agents
+A chat with no area is the **lead**. It plans, starts area sessions for code work, and sends checks to sub-agents. Sub-agents only report: they never edit code, commit, merge or deploy.
+- `pr-reviewer`: the diff against the hard rules and `contracts.md`, plus typecheck.
+- `design-reviewer`: UI against rule 5, in the `drippy-demo` preview.
+- `tracker`: weekly status into `docs/status/<year>-W<week>.md`.
+- `/review [branch]` runs both reviewers and queues the result in `docs/approvals.md`. `/status` runs the tracker.
+
+**Approvals belong to the user.** Run `/review` before merging any `area/*` branch. Merge or ship only when the user says "approve <item>" in chat; then follow rule 6 and move the item to Done in `approvals.md`.
 
 ## Saving tokens
 - Read files with line ranges once you know where to look; `grep -n` first.

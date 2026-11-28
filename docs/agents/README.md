@@ -43,10 +43,15 @@ These files belong to everyone, so edits to them should be small and additive:
 4. Add a line to `handoffs.md` if another area needs to act.
 5. Add a line to `decisions.md` if you made a lasting choice.
 
-## Reviews, approvals and status
-A chat with no area is the **lead** (see `CLAUDE.md`). It doesn't write area code; it sends checks to the sub-agents in `.claude/agents/`:
+## Area agents as sub-agents
+Each area also exists as a sub-agent, `area-<name>` in `.claude/agents/`. It's a thin wrapper that reads this brief and follows the rules above. The lead chat starts these agents in their own worktrees for defects and small tasks. Use a separate area chat (above) for big features you want to steer yourself.
+
+## Bugs, reviews, approvals and status
+A chat with no area is the **lead** (see `CLAUDE.md`). It doesn't write area code; it dispatches:
+- `/bug <what you saw>`: logs and triages into `docs/defects.md`. `/fix D-###` sends the bug to its `area-*` agent.
 - `/review [branch]`: `pr-reviewer` and, if UI changed, `design-reviewer`. The verdicts go into `docs/approvals.md`.
 - `/status`: `tracker` writes `docs/status/<year>-W<week>.md`.
+- CI runs `scripts/check.sh`, typecheck/build, gitleaks and CodeQL on every PR and every push to `main` or `area/**`.
 
 An area chat that finishes on an `area/*` branch ends with `/review`. Nothing merges until the user says "approve".
 

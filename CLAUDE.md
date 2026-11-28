@@ -41,8 +41,9 @@ Repo: `github.com/manasbolt945/drippy` over SSH. There's no `gh` CLI; use git, o
   - `docs/contracts.md`: the shared interfaces.
   - `docs/roadmap.md`: what's next.
   - `docs/decisions.md`: why things are the way they are.
-  - `docs/approvals.md`: work waiting on the user's OK. `docs/status/`: weekly status files.
-- **`.claude/agents/`**: sub-agents. **`.claude/skills/`**: `/review`, `/status`.
+  - `docs/approvals.md`: work waiting on the user's OK. `docs/defects.md`: bugs. `docs/status/`: weekly status files.
+- **`.claude/agents/`**: sub-agents. **`.claude/skills/`**: `/bug`, `/fix`, `/review`, `/status`.
+- **`scripts/check.sh`**: rule checks. **`.github/`**: CI and Dependabot.
 
 ## Commands
 Node isn't on PATH by default. Prefix commands with `export PATH="$HOME/.local/node/bin:$PATH";`
@@ -91,13 +92,25 @@ Each chat owns one area. Read `docs/agents/README.md` once for the full protocol
 Areas: `platform` · `auth` · `scan` (camera → score → result → share → history) · `profile` (profile + mascot avatar) · `social` (posts, feed, ratings, comments, moderation) · `leaderboard` · `ios`.
 
 ## Lead session and sub-agents
-A chat with no area is the **lead**. It plans, starts area sessions for code work, and sends checks to sub-agents. Sub-agents only report: they never edit code, commit, merge or deploy.
-- `pr-reviewer`: the diff against the hard rules and `contracts.md`, plus typecheck.
-- `design-reviewer`: UI against rule 5, in the `drippy-demo` preview.
-- `tracker`: weekly status into `docs/status/<year>-W<week>.md`.
-- `/review [branch]` runs both reviewers and queues the result in `docs/approvals.md`. `/status` runs the tracker.
+A chat with no area is the **lead**. It plans, triages and dispatches; it doesn't write area code itself. Sub-agents live in `.claude/agents/`:
+- **Builders**, one per area (`area-scan`, `area-auth`, …). They work on an `area/<area>-<slug>` branch in their own worktree (`isolation: "worktree"`), and never push, merge or deploy.
+- **Checkers** only report:
+  - `pr-reviewer`: the diff against the hard rules and `contracts.md`, plus typecheck.
+  - `design-reviewer`: UI against rule 5, in the `drippy-demo` preview.
+  - `tracker`: weekly status into `docs/status/<year>-W<week>.md`.
 
-**Approvals belong to the user.** Run `/review` before merging any `area/*` branch. Merge or ship only when the user says "approve <item>" in chat; then follow rule 6 and move the item to Done in `approvals.md`.
+Commands:
+- `/bug <what you saw>`: talk it through, find the owner, log it in `docs/defects.md`.
+- `/fix D-###`: send it to the area agent, then `/review` the fix.
+- `/review [branch]`: both checkers; the result is queued in `docs/approvals.md`.
+- `/status`: runs the tracker.
+
+**Automatic checks:** `scripts/check.sh` enforces rules 1, 3 and 4, plus `npm audit`. CI (`.github/workflows/checks.yml`) runs it on every PR and every push to `main` or `area/**`, along with typecheck/build, gitleaks and CodeQL.
+
+**Approvals belong to the user.** Run `/review` before merging any `area/*` branch. Merge or ship only when the user says "approve <item>" in chat. Then:
+1. `bash scripts/check.sh main` on the branch.
+2. Merge it into `main` and follow rule 6.
+3. Move the item to Done in `approvals.md`, and close any linked defect.
 
 ## Saving tokens
 - Read files with line ranges once you know where to look; `grep -n` first.

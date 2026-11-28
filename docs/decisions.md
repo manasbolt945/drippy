@@ -13,3 +13,4 @@ Append-only. One line each: date, area, decision, why.
 - 2026-11-11, platform: domain `drippy-ai.org` on Cloudflare DNS, pointing to Vercel. Email through Resend.
 - 2026-11-28, all: one chat per area, with `CLAUDE.md` and `docs/` as the shared memory. A shared MCP only once files stop being enough.
 - 2026-11-28, all: a lead chat plus read-only sub-agents (`pr-reviewer`, `design-reviewer`, `tracker`) in `.claude/agents/`. They report; only the user approves merges and ships, through `docs/approvals.md`.
+- 2026-11-28, all: one `area-*` builder sub-agent per area, working in its own worktree; bugs go through `docs/defects.md` (`/bug`, `/fix`). `scripts/check.sh` encodes the hard rules and runs locally and in GitHub Actions, with gitleaks and CodeQL (free on the public repo).

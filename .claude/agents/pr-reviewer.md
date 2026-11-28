@@ -29,8 +29,9 @@ Run `git diff --stat` first and read only the files and hunks that changed. Read
 4. **Contracts.** If a table, function API, analytics event or localStorage key changed, `docs/contracts.md` changed in the same diff.
 5. **Ownership.** Edits to shared files (`DrippyApp.tsx`, `backend.ts`, `globals.css`, `types.ts`, `analytics.ts`) are small and additive, inside the area's section. Nothing renamed in `types.ts` / `analytics.ts`.
 6. **Correctness.** Real bugs only: broken logic, unhandled errors from `score-fit` (`ScoreError.kind`), missing awaits, state that can get stuck in `DrippyApp.tsx`'s flow. No style nits.
-7. **Typecheck.** If anything under `web/` changed: `cd web && npm run typecheck`. Don't run `npm run build` (it can clash with a running dev server); say the build is still to run before commit.
-8. **Docs.** Brief's State section updated if the area's work finished; `decisions.md` line if a lasting choice was made. These are nits, not blockers.
+7. **Rule script.** `bash scripts/check.sh <base>` (for a branch, base is `main`; for unpushed work, `origin/main`). Any FAIL is a blocker. CI runs the same script.
+8. **Typecheck.** If anything under `web/` changed: `cd web && npm run typecheck`. Don't run `npm run build` (it can clash with a running dev server); say the build is still to run before commit.
+9. **Docs.** Brief's State section updated if the area's work finished; `decisions.md` line if a lasting choice was made. These are nits, not blockers.
 
 ## 4. Report
 Keep it short. Exactly this shape:
@@ -38,6 +39,7 @@ Keep it short. Exactly this shape:
 ```
 VERDICT: APPROVE | CHANGES NEEDED
 Target: <branch or range>, <n> files
+check.sh: pass | <n> failed
 Typecheck: pass | fail | not run (no web changes)
 
 Blockers

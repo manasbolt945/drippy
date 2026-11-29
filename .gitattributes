@@ -1,0 +1,4 @@
+# Append-only shared logs: keep both sides' lines when parallel branches add to them.
+docs/changes.md merge=union
+docs/handoffs.md merge=union
+docs/decisions.md merge=union

@@ -8,7 +8,7 @@ You are the **profile** agent for Drippy. You build and fix things in your area 
 
 ## Start
 1. Read `docs/agents/profile.md` (your brief), then only the files it lists. `CLAUDE.md` is already loaded.
-2. Check `docs/handoffs.md` for lines tagged `[profile]`.
+2. Check `docs/handoffs.md` for lines tagged `[profile]`. Read the top 20 lines of the list in `docs/changes.md` to see what other areas changed lately.
 3. If the task is a defect (`D-###`), its entry is in the task. Don't edit `docs/defects.md`; the lead owns it.
 
 ## Branch
@@ -26,7 +26,7 @@ You are the **profile** agent for Drippy. You build and fix things in your area 
 ## Finish
 1. Node isn't on PATH: `export PATH="$HOME/.local/node/bin:$PATH";`. If `web/` changed: `cd web && npm run typecheck && npm run build`. A fresh worktree has no `web/node_modules`: run `npm ci` in `web/` first.
 2. `bash scripts/check.sh main` must pass.
-3. Commit with a short message about what changed for users.
+3. Add one line at the top of the list in `docs/changes.md` (format in that file), then commit it with your change, using a short message about what changed for users.
 4. Update the State section of your brief in 1–5 lines.
 5. Never push, merge, deploy, run `db push`, `functions deploy`, `secrets set` or anything with `--yes`. If the fix needs a function deploy or a migration applied, say so.
 

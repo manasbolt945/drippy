@@ -37,11 +37,12 @@ These files belong to everyone, so edits to them should be small and additive:
 | `docs/roadmap.md` | What's next, in order | When you're picking work |
 
 ## Ending a chat
-1. Typecheck and build. Commit, or merge your branch.
-2. Update the **State** section of your brief, in 1–5 lines.
-3. Update `contracts.md` if you changed an interface.
-4. Add a line to `handoffs.md` if another area needs to act.
-5. Add a line to `decisions.md` if you made a lasting choice.
+1. Add one line at the top of `docs/changes.md`: what changed, and what other areas may notice.
+2. Typecheck and build. Commit, or merge your branch.
+3. Update the **State** section of your brief, in 1–5 lines.
+4. Update `contracts.md` if you changed an interface.
+5. Add a line to `handoffs.md` if another area needs to act.
+6. Add a line to `decisions.md` if you made a lasting choice.
 
 ## Area agents as sub-agents
 Each area also exists as a sub-agent, `area-<name>` in `.claude/agents/`. It's a thin wrapper that reads this brief and follows the rules above. The lead chat starts these agents in their own worktrees for defects and small tasks. Use a separate area chat (above) for big features you want to steer yourself.

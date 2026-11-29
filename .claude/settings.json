@@ -1,0 +1,14 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" && echo 'Recent Drippy changes (top of docs/changes.md):' && sed -n '/^<!-- newest first/,$p' docs/changes.md | sed -n '2,21p'"
+          }
+        ]
+      }
+    ]
+  }
+}

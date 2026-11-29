@@ -41,6 +41,7 @@ Repo: `github.com/manasbolt945/drippy` over SSH. There's no `gh` CLI; use git, o
   - `docs/contracts.md`: the shared interfaces.
   - `docs/roadmap.md`: what's next.
   - `docs/decisions.md`: why things are the way they are.
+  - `docs/changes.md`: what each area changed, newest first.
   - `docs/approvals.md`: work waiting on the user's OK. `docs/defects.md`: bugs. `docs/status/`: weekly status files.
 - **`.claude/agents/`**: sub-agents. **`.claude/skills/`**: `/bug`, `/fix`, `/review`, `/status`.
 - **`scripts/check.sh`**: rule checks. **`.github/`**: CI and Dependabot.
@@ -88,6 +89,7 @@ Each chat owns one area. Read `docs/agents/README.md` once for the full protocol
 - When you change an interface (table, function API, event, localStorage key), update `docs/contracts.md` in the same commit.
 - If you need something from another area, add it to `docs/handoffs.md` instead of doing it yourself.
 - When you finish, update your area brief's "State" section with a few lines.
+- **Shared change log:** every change to `web/`, `supabase/` or `ios/` adds one line at the top of `docs/changes.md` in the same commit (CI checks this). New chats get its top 20 lines automatically, so every area sees what the others did. This file (`CLAUDE.md`) changes only when the structure or rules change, not for every feature.
 
 Areas: `platform` · `auth` · `scan` (camera → score → result → share → history) · `profile` (profile + mascot avatar) · `social` (posts, feed, ratings, comments, moderation) · `leaderboard` · `ios`.
 

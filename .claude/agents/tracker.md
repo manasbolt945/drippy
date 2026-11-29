@@ -11,7 +11,7 @@ Node isn't on PATH: prefix node commands with `export PATH="$HOME/.local/node/bi
 
 ## 1. Gather (cheaply: grep and line ranges, no full-repo reads)
 1. **Week:** `date +%G-W%V` gives the file name. Period = the last 7 days unless the task says otherwise.
-2. **Shipped:** `git fetch -q origin` then `git log origin/main --since="7 days ago" --no-merges --format="%h %ad %s" --date=short`.
+2. **Shipped:** the lines in `docs/changes.md` from the period, checked against `git fetch -q origin` then `git log origin/main --since="7 days ago" --no-merges --format="%h %ad %s" --date=short`.
 3. **In flight:** branches named `area/*`, local and remote, with how far ahead of main they are (`git rev-list --count main..<branch>`) and their last commit date. Also uncommitted work: `git status --short`.
 4. **Roadmap:** the **Now** list in `docs/roadmap.md`.
 5. **Handoffs:** every open line in `docs/handoffs.md`, with its age in days.

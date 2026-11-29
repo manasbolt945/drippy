@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Drippy rule checks. Run before every merge; CI runs the same script.
 #   bash scripts/check.sh [base]     base: branch or commit to diff against (default origin/main)
-# Checks: secrets in the change, tracked .env files, clients writing scores,
+# Checks: secrets in the change, tracked .env files, clients writing scores, change log line,
 # migration rules (RLS, policies, grants, naming, no edits to applied files), npm audit.
 set -uo pipefail
 cd "$(git rev-parse --show-toplevel)"
@@ -63,7 +63,17 @@ if [[ $HAVE_BASE == 1 ]]; then
 fi
 [[ $fails == "$before" ]] && ok "migration rules"
 
-# 5. Known vulnerabilities in production dependencies
+# 5. App changes come with a line in the shared change log (Dependabot bumps are exempt)
+if [[ $HAVE_BASE == 1 && "${GITHUB_ACTOR:-}" != "dependabot[bot]" ]]; then
+  touched=$( { git diff --name-only "$BASE"; git ls-files --others --exclude-standard; } | sort -u)
+  if grep -qE '^(web|supabase|ios)/' <<<"$touched" && ! grep -qx 'docs/changes.md' <<<"$touched"; then
+    fail "app files changed but docs/changes.md has no new line (add one at the top of the list)"
+  else
+    ok "change log"
+  fi
+fi
+
+# 6. Known vulnerabilities in production dependencies
 if command -v npm >/dev/null; then
   out=$(cd web && npm audit --omit=dev --audit-level=high 2>&1); code=$?
   if [[ $code == 0 ]]; then ok "npm audit: no high or critical issues"

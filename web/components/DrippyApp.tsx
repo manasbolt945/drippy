@@ -38,6 +38,15 @@ type View =
 
 const WELCOMED_KEY = "drippy.welcomed";
 const OFFERED_KEY = "drippy.keepFitsOffered";
+const DISMISSED_KEY = "drippy.keepFitsDismissed";
+const NEVER_KEY = "drippy.keepFitsNever";
+
+function lsGet(key: string): boolean {
+  try { return localStorage.getItem(key) === "1"; } catch { return false; }
+}
+function lsSet(key: string) {
+  try { localStorage.setItem(key, "1"); } catch { /* storage unavailable: behave as before */ }
+}
 
 /** True once per visit (sessionStorage), so a guest is asked again next visit but never nagged within one. */
 function takeKeepFitsOffer(): boolean {
@@ -62,6 +71,8 @@ export default function DrippyApp() {
   const accountRef = useRef<Account | null>(null);
   const [auth, setAuth] = useState<{ mode: AuthMode; from: string } | null>(null);
   const [keepFits, setKeepFits] = useState(false);
+  // Show "Never ask again": only on automatic offers to a guest who already said "Not now" before.
+  const [keepFitsNever, setKeepFitsNever] = useState(false);
   const [accountSheet, setAccountSheet] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   const fileInput = useRef<HTMLInputElement>(null);
@@ -200,7 +211,8 @@ export default function DrippyApp() {
   const offerKeepFits = useCallback((source: "leave" | "share" | "button") => {
     const acc = accountRef.current;
     if (acc && !acc.guest) return;
-    if (source !== "button" && !takeKeepFitsOffer()) return;
+    if (source !== "button" && (lsGet(NEVER_KEY) || !takeKeepFitsOffer())) return;
+    setKeepFitsNever(source !== "button" && lsGet(DISMISSED_KEY));
     track("keep_fits_shown", { source });
     setKeepFits(true);
   }, []);
@@ -282,7 +294,8 @@ export default function DrippyApp() {
         <KeepFitsSheet
           onEmail={() => openAuth("signup", "keep_fits")}
           onProvider={(p) => socialLogin(p, "keep_fits")}
-          onLater={() => { track("keep_fits_dismissed"); setKeepFits(false); }}
+          onLater={() => { track("keep_fits_dismissed"); lsSet(DISMISSED_KEY); setKeepFits(false); }}
+          onNever={keepFitsNever ? () => { track("keep_fits_never"); lsSet(NEVER_KEY); setKeepFits(false); } : undefined}
         />
       )}
       {accountSheet && account && (

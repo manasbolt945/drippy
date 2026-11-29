@@ -47,7 +47,8 @@ export type AnalyticsEvent =
   | "logged_in"
   | "logged_out"
   | "keep_fits_shown"
-  | "keep_fits_dismissed";
+  | "keep_fits_dismissed"
+  | "keep_fits_never";
 
 export function track(event: AnalyticsEvent, props?: Record<string, string | number | boolean | null>): void {
   if (!started) return;

@@ -6,6 +6,7 @@ What every area changed, newest first, so each chat knows what the others did. E
 Format: `- YYYY-MM-DD [area] what changed, in user terms. Touches: <interfaces, shared files or screens others may notice>`
 
 <!-- newest first, below this line -->
+- 2026-11-29 [auth] Keep-your-fits: a guest who said "Not now" before sees a quiet "Never ask again"; after it, no automatic offers (the save icon still works). Touches: `KeepFitsSheet.tsx` (`onNever`), `globals.css` (`.quiet-link`), `keep_fits_never`, `drippy.keepFitsDismissed`/`drippy.keepFitsNever` (localStorage).
 - 2026-11-29 [auth] Keep-your-fits no longer covers a fresh score: it shows when a guest leaves the result or closes the share sheet, once per visit (so asked again next visit), plus a small save icon on the result. Touches: `DrippyApp.tsx`, `Result.tsx` (optional `onSave`), `keep_fits_shown {source}`, `drippy.scoredCount` removed, `drippy.keepFitsOffered` (sessionStorage).
 - 2026-11-29 [agents] Work tracking moved to the Notion board "Drippy Work" (`docs/notion.md`): features, stories, bugs and the roadmap, with IDs `DRP-n`. New `notion-pm` agent; `/bug`, `/fix`, `/review` and `/status` use the board.
 - 2026-11-29 [all] Shared change log (this file), loaded into every new chat; CI requires a line for app changes.

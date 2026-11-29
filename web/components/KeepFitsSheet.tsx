@@ -8,6 +8,8 @@ interface Props {
   onEmail: () => void;
   onProvider: (p: Provider) => void;
   onLater: () => void;
+  /** Only passed to guests who already said "Not now" before. */
+  onNever?: () => void;
 }
 
 /** The mascot in sunglasses: a peek at dressing up your Drippy once you have an account. */
@@ -28,7 +30,7 @@ export function StyledMascot({ size }: { size: number }) {
 }
 
 /** Screen 4: after a guest's score, offer to keep their fits (and tease mascot styling). */
-export default function KeepFitsSheet({ onEmail, onProvider, onLater }: Props) {
+export default function KeepFitsSheet({ onEmail, onProvider, onLater, onNever }: Props) {
   return (
     <div className="sheet-backdrop" onClick={onLater}>
       <div className="sheet" role="dialog" aria-modal="true" aria-label="Keep your fits" onClick={(e) => e.stopPropagation()}>
@@ -54,7 +56,15 @@ export default function KeepFitsSheet({ onEmail, onProvider, onLater }: Props) {
           <ProviderIcon provider="email" />
           Continue with email
         </button>
-        <button type="button" className="link-btn muted-link" onClick={onLater}>Not now</button>
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 2 }}>
+          <button type="button" className="link-btn muted-link" style={{ minHeight: 44 }} onClick={onLater}>Not now</button>
+          {onNever && (
+            <>
+              <span aria-hidden="true" className="muted" style={{ fontSize: 14 }}>·</span>
+              <button type="button" className="link-btn quiet-link" onClick={onNever}>Never ask again</button>
+            </>
+          )}
+        </div>
       </div>
     </div>
   );

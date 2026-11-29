@@ -255,6 +255,7 @@ img { display: block; }
 .pw-eye { position: absolute; right: 4px; top: 4px; width: 44px; height: 44px; border: 0; background: transparent; color: #c9cfe0; display: flex; align-items: center; justify-content: center; cursor: pointer; }
 .link-btn { border: 0; background: none; color: var(--gold-text); font: 600 14px var(--font-body), sans-serif; padding: 10px 6px; cursor: pointer; }
 .link-btn.muted-link { color: #c9cfe0; font-size: 15px; }
+.link-btn.quiet-link { color: #8f98b5; font-size: 14px; font-weight: 500; min-height: 44px; }
 .link-btn:disabled { opacity: .6; }
 .or-line { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 13px; }
 .or-line::before, .or-line::after { content: ""; flex: 1; height: 1px; background: rgba(244,239,227,.14); }

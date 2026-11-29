@@ -44,6 +44,7 @@ The list lives in `web/lib/occasions.ts` and must match `OCCASIONS` in `score-fi
 - `logged_out`
 - `keep_fits_shown {source}` (`leave`, `share` or `button`)
 - `keep_fits_dismissed`
+- `keep_fits_never` (guest tapped "Never ask again", no props)
 
 People are identified by their Supabase user id.
 
@@ -52,6 +53,8 @@ People are identified by their Supabase user id.
 |---|---|---|
 | `drippy.thumbs` | `{scanId: dataURL}` history thumbnails | scan |
 | `drippy.welcomed` | The welcome animation has been seen | scan |
+| `drippy.keepFitsDismissed` | Guest tapped "Not now" before; later offers add "Never ask again" | auth |
+| `drippy.keepFitsNever` | Guest chose "Never ask again": no automatic offers (the save icon still works) | auth |
 | `drippy.pendingSignup` | Email waiting for a password after its code | auth |
 | `drippy.welcomeSent.<id>` | The welcome email was sent | auth |
 | `drippy.openedInChrome` | Android in-app browser hop | scan |

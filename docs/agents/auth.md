@@ -22,7 +22,7 @@
 - **Welcome email:** after the first real account, the app calls `welcome-email` once.
   - The server marks `app_metadata.welcomed` and sends through the Resend API.
   - If the send fails, it clears the mark so the app retries next time.
-- **Keep your fits sheet:** never over a fresh score. Guests get it when they leave the result or close the share sheet, once per visit (`drippy.keepFitsOffered` in sessionStorage), or any time from the bookmark icon on the result.
+- **Keep your fits sheet:** never over a fresh score. Guests get it when they leave the result or close the share sheet, once per visit (`drippy.keepFitsOffered` in sessionStorage), or any time from the bookmark icon on the result. From the second offer on, "Never ask again" (`drippy.keepFitsNever`) stops the automatic offers; the bookmark never shows it.
 - **Supabase settings:** OTP length 6, one email a minute, confirmations on, SMTP through Resend.
 
 ## State (2026-11-29)

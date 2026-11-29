@@ -37,18 +37,17 @@ type View =
   | { name: "history" };
 
 const WELCOMED_KEY = "drippy.welcomed";
-const SCORED_KEY = "drippy.scoredCount";
+const OFFERED_KEY = "drippy.keepFitsOffered";
 
-/** Offer "Keep your fits" to guests after their 1st score, then every 5th. */
-function shouldOfferKeepFits(): boolean {
-  let n = 0;
+/** True once per visit (sessionStorage), so a guest is asked again next visit but never nagged within one. */
+function takeKeepFitsOffer(): boolean {
   try {
-    n = Number(localStorage.getItem(SCORED_KEY) ?? "0") + 1;
-    localStorage.setItem(SCORED_KEY, String(n));
+    if (sessionStorage.getItem(OFFERED_KEY)) return false;
+    sessionStorage.setItem(OFFERED_KEY, "1");
   } catch {
     return false;
   }
-  return n === 1 || n % 5 === 0;
+  return true;
 }
 
 export default function DrippyApp() {
@@ -181,14 +180,7 @@ export default function DrippyApp() {
         await new Promise((r) => setTimeout(r, reduce ? 300 : 1100));
         setFinishing(false);
         setView({ name: "result", scan, photoUrl: photo.url });
-        // A guest just got a score: after a beat, offer to keep their fits.
-        const acc = accountRef.current;
-        if ((!acc || acc.guest) && shouldOfferKeepFits()) {
-          setTimeout(() => {
-            track("keep_fits_shown");
-            setKeepFits(true);
-          }, 1800);
-        }
+        // The guest reads their score first; keep-your-fits is offered when they leave or after sharing.
       } else {
         track("scan_not_scorable", { occasion });
         setView({ name: "notScorable", message: scan.message || "We need your outfit, top to shoes, to give you a score." });
@@ -202,6 +194,15 @@ export default function DrippyApp() {
   const toCamera = useCallback(() => {
     setSharing(undefined);
     setView({ name: "camera" });
+  }, []);
+
+  /** Show keep-your-fits to a guest. `auto` triggers respect once-per-visit; the save icon always opens it. */
+  const offerKeepFits = useCallback((source: "leave" | "share" | "button") => {
+    const acc = accountRef.current;
+    if (acc && !acc.guest) return;
+    if (source !== "button" && !takeKeepFitsOffer()) return;
+    track("keep_fits_shown", { source });
+    setKeepFits(true);
   }, []);
 
   let screen: React.ReactNode = null;
@@ -233,13 +234,14 @@ export default function DrippyApp() {
     case "result":
       screen = (
         <>
-          <Result scan={view.scan} photoUrl={view.photoUrl} onClose={toCamera} onShare={(o) => { track("share_opened", { occasion: o }); setSharing(o); }} />
+          <Result scan={view.scan} photoUrl={view.photoUrl} onClose={() => { toCamera(); offerKeepFits("leave"); }} onShare={(o) => { track("share_opened", { occasion: o }); setSharing(o); }}
+            onSave={!account || account.guest ? () => offerKeepFits("button") : undefined} />
           {DEMO_MODE && view.scan.model === "demo" && (
             <div style={{ position: "absolute", top: "calc(68px + var(--safe-top))", left: "50%", transform: "translateX(-50%)", padding: "6px 12px", borderRadius: 999, background: "rgba(7,11,26,0.7)", border: "1px solid var(--gold)", color: "var(--gold-text)", fontSize: 12, fontWeight: 600, whiteSpace: "nowrap" }}>
               Sample result · backend not connected
             </div>
           )}
-          {sharing !== undefined && <ShareSheet scan={view.scan} photoUrl={view.photoUrl} occasion={sharing} onClose={() => setSharing(undefined)} />}
+          {sharing !== undefined && <ShareSheet scan={view.scan} photoUrl={view.photoUrl} occasion={sharing} onClose={() => { setSharing(undefined); offerKeepFits("share"); }} />}
         </>
       );
       break;
@@ -276,7 +278,7 @@ export default function DrippyApp() {
   return (
     <main className="app">
       {screen}
-      {keepFits && view.name === "result" && (
+      {keepFits && (
         <KeepFitsSheet
           onEmail={() => openAuth("signup", "keep_fits")}
           onProvider={(p) => socialLogin(p, "keep_fits")}

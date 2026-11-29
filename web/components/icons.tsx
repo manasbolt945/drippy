@@ -100,3 +100,8 @@ export function Logo({ size = 40, wordSize = 22 }: { size?: number; wordSize?: n
     </div>
   );
 }
+export const Bookmark = ({ size = 20 }: P) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" {...base} strokeWidth="2" aria-hidden="true">
+    <path d="M6 4h12v17l-6-4-6 4z" />
+  </svg>
+);

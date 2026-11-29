@@ -22,10 +22,11 @@
 - **Welcome email:** after the first real account, the app calls `welcome-email` once.
   - The server marks `app_metadata.welcomed` and sends through the Resend API.
   - If the send fails, it clears the mark so the app retries next time.
-- **Keep your fits sheet:** shows to guests on their 1st scored fit and every 5th one after (`drippy.scoredCount`).
+- **Keep your fits sheet:** never over a fresh score. Guests get it when they leave the result or close the share sheet, once per visit (`drippy.keepFitsOffered` in sessionStorage), or any time from the bookmark icon on the result.
 - **Supabase settings:** OTP length 6, one email a minute, confirmations on, SMTP through Resend.
 
-## State (2026-11-28)
+## State (2026-11-29)
+- DRP-141/142 fixed on `area/auth-drp141`: sheet moved off the score, re-offered each visit, save icon on result.
 - Email sign up, the code step, log in, forgot password (link) and log out are all live and tested by the user.
 - The welcome email works: 2 of 2 accounts got it.
 - No social provider is configured yet.

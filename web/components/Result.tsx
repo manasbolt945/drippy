@@ -4,7 +4,7 @@ import { useState } from "react";
 import { occasionLabel } from "@/lib/occasions";
 import { bestTiles, defaultHeroOccasion, heroFor } from "@/lib/hero";
 import { type Scan, scoreHex } from "@/lib/types";
-import { Close, Share } from "./icons";
+import { Bookmark, Close, Share } from "./icons";
 import Mascot from "./Mascot";
 import ReportContent from "./ReportContent";
 
@@ -14,6 +14,8 @@ interface Props {
   onClose: () => void;
   /** Share the story card for what's on screen: the big score's occasion (null = overall). */
   onShare: (occasion: string | null) => void;
+  /** Guests only: quiet "save your fits" icon that opens the keep-your-fits sheet. */
+  onSave?: () => void;
 }
 
 const RC = 2 * Math.PI * 40;
@@ -40,7 +42,7 @@ function GlassRing({ value, label }: { value: number; label: string }) {
  * the score ring sits on the sheet's edge with the mascot perched on it, reacting to the score.
  * The arrow slides the sheet up into the insights, which start with the verdict.
  */
-export default function Result({ scan, photoUrl, onClose, onShare }: Props) {
+export default function Result({ scan, photoUrl, onClose, onShare, onSave }: Props) {
   const [focus, setFocus] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
 
@@ -65,7 +67,10 @@ export default function Result({ scan, photoUrl, onClose, onShare }: Props) {
 
       <div style={{ position: "absolute", left: 0, right: 0, top: 0, padding: "calc(12px + var(--safe-top)) 16px 0", display: "flex", justifyContent: "space-between", zIndex: 2 }}>
         <button type="button" className="icon-btn glass" aria-label="Close" onClick={onClose}><Close /></button>
-        <button type="button" className="icon-btn glass" aria-label="Share" onClick={share}><Share /></button>
+        <div style={{ display: "flex", gap: 10 }}>
+          {onSave && <button type="button" className="icon-btn glass" aria-label="Save your fits" onClick={onSave}><Bookmark /></button>}
+          <button type="button" className="icon-btn glass" aria-label="Share" onClick={share}><Share /></button>
+        </div>
       </div>
 
       <div className={`r-sheet glass-dark${open ? " open" : ""}${tiles.length ? "" : " compact"}`}>

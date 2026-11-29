@@ -42,7 +42,7 @@ The list lives in `web/lib/occasions.ts` and must match `OCCASIONS` in `score-fi
 - `signed_up {method, from}`
 - `logged_in {method, from}`
 - `logged_out`
-- `keep_fits_shown`
+- `keep_fits_shown {source}` (`leave`, `share` or `button`)
 - `keep_fits_dismissed`
 
 People are identified by their Supabase user id.
@@ -52,11 +52,12 @@ People are identified by their Supabase user id.
 |---|---|---|
 | `drippy.thumbs` | `{scanId: dataURL}` history thumbnails | scan |
 | `drippy.welcomed` | The welcome animation has been seen | scan |
-| `drippy.scoredCount` | Count of scored fits, for the keep-fits sheet | auth |
 | `drippy.pendingSignup` | Email waiting for a password after its code | auth |
 | `drippy.welcomeSent.<id>` | The welcome email was sent | auth |
 | `drippy.openedInChrome` | Android in-app browser hop | scan |
 | `drippy.demoScans`, `drippy.demoAccount` | Demo-mode stand-ins | platform |
+
+Session storage (`sessionStorage`): `drippy.keepFitsOffered` (auth): the keep-your-fits sheet was already offered this visit, so a guest is asked at most once per visit.
 
 ## Environment
 - **Web** (Vercel):

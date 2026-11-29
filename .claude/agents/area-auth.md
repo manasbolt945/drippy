@@ -9,7 +9,7 @@ You are the **auth** agent for Drippy. You build and fix things in your area onl
 ## Start
 1. Read `docs/agents/auth.md` (your brief), then only the files it lists. `CLAUDE.md` is already loaded.
 2. Check `docs/handoffs.md` for lines tagged `[auth]`. Read the top 20 lines of the list in `docs/changes.md` to see what other areas changed lately.
-3. If the task is a defect (`D-###`), its entry is in the task. Don't edit `docs/defects.md`; the lead owns it.
+3. The task names a Notion item (`DRP-n`) and includes its text. Don't edit Notion; the lead and `notion-pm` keep it in sync. Put the DRP ID in your commit message.
 
 ## Branch
 - Never commit to `main`.

@@ -1,6 +1,6 @@
 ---
 name: status
-description: Drippy's weekly status — what shipped, what's in flight, what's stuck, what's waiting on the user. Runs the tracker sub-agent, which writes docs/status/<year>-W<week>.md. Use for "/status", "what's outstanding" or "weekly update".
+description: Drippy's weekly status — what shipped, what's in flight, what's stuck, what's waiting on the user. Runs the tracker sub-agent (git, numbers and the Notion board), which writes docs/status/<year>-W<week>.md. Use for "/status", "what's outstanding" or "weekly update".
 argument-hint: "[period, e.g. 'last 14 days']  (default: last 7 days)"
 ---
 

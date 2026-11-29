@@ -34,7 +34,7 @@ These files belong to everyone, so edits to them should be small and additive:
 | `docs/contracts.md` | Tables, function APIs, events, storage keys | Before you use or change an interface |
 | `docs/handoffs.md` | Requests from one area to another | At the start of a chat; look for your area |
 | `docs/decisions.md` | Why things are the way they are (append-only) | When you're about to change something fundamental |
-| `docs/roadmap.md` | What's next, in order | When you're picking work |
+| `docs/notion.md` | The Notion board "Drippy Work": features, stories, bugs, roadmap (`DRP-n`) | When you're picking work; an area chat can start with "Task: DRP-n" |
 
 ## Ending a chat
 1. Add one line at the top of `docs/changes.md`: what changed, and what other areas may notice.
@@ -49,8 +49,9 @@ Each area also exists as a sub-agent, `area-<name>` in `.claude/agents/`. It's a
 
 ## Bugs, reviews, approvals and status
 A chat with no area is the **lead** (see `CLAUDE.md`). It doesn't write area code; it dispatches:
-- `/bug <what you saw>`: logs and triages into `docs/defects.md`. `/fix D-###` sends the bug to its `area-*` agent.
-- `/review [branch]`: `pr-reviewer` and, if UI changed, `design-reviewer`. The verdicts go into `docs/approvals.md`.
+- `/bug <what you saw>`: logs and triages a Bug on the Notion board. `/fix DRP-n` sends it to its `area-*` agent.
+- `/review [branch]`: `pr-reviewer` and, if UI changed, `design-reviewer`. The verdicts go on the Notion item, now In review.
+- `notion-pm`: plans new work into epics, features and stories ("plan the feed"), and keeps statuses in sync.
 - `/status`: `tracker` writes `docs/status/<year>-W<week>.md`.
 - CI runs `scripts/check.sh`, typecheck/build, gitleaks and CodeQL on every PR and every push to `main` or `area/**`.
 

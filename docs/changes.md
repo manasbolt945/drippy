@@ -6,6 +6,7 @@ What every area changed, newest first, so each chat knows what the others did. E
 Format: `- YYYY-MM-DD [area] what changed, in user terms. Touches: <interfaces, shared files or screens others may notice>`
 
 <!-- newest first, below this line -->
+- 2026-11-29 [agents] Work tracking moved to the Notion board "Drippy Work" (`docs/notion.md`): features, stories, bugs and the roadmap, with IDs `DRP-n`. New `notion-pm` agent; `/bug`, `/fix`, `/review` and `/status` use the board.
 - 2026-11-29 [all] Shared change log (this file), loaded into every new chat; CI requires a line for app changes.
 - 2026-11-28 [all] Area builder agents, `/bug` and `/fix`, and CI checks (rules, typecheck/build, gitleaks, CodeQL) on every PR and push.
 - 2026-11-28 [all] Lead chat with pr-reviewer, design-reviewer and tracker; `/review`, `/status`, approvals queue.
